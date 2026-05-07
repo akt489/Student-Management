@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.sms.controller.CourseController" spacing="20">
+    
+    <HBox spacing="15" alignment="CENTER_LEFT">
+        <TextField fx:id="txtSearch" promptText="Search courses by code or name..." prefWidth="400"/>
+        <Button text="Search" onAction="#handleSearch"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="btnAdd" text="+ Add Course" styleClass="button-success" onAction="#handleAdd"/>
+        <Button text="Refresh" styleClass="button-secondary" onAction="#loadCourses"/>
+    </HBox>
+    
+    <TableView fx:id="tableCourses" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn text="ID" prefWidth="60">
+                <cellValueFactory><PropertyValueFactory property="courseId"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Code" prefWidth="120">
+                <cellValueFactory><PropertyValueFactory property="code"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Name" prefWidth="300">
+                <cellValueFactory><PropertyValueFactory property="name"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Credits" prefWidth="80">
+                <cellValueFactory><PropertyValueFactory property="credits"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Schedule" prefWidth="250">
+                <cellValueFactory><PropertyValueFactory property="schedule"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn fx:id="colActions" text="Actions" prefWidth="180"/>
+        </columns>
+    </TableView>
+    
+    <VBox fx:id="formContainer" styleClass="card" spacing="15" managed="false" visible="false">
+        <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+        
+        <Label fx:id="lblFormTitle" text="Add New Course" styleClass="label-subheader"/>
+        
+        <GridPane hgap="15" vgap="12">
+            <Label text="Course Code:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <TextField fx:id="txtCode" promptText="e.g., CS101" GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="300"/>
+            
+            <Label text="Course Name:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <TextField fx:id="txtName" promptText="Enter course name" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="300"/>
+            
+            <Label text="Credits:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <TextField fx:id="txtCredits" promptText="e.g., 3" GridPane.columnIndex="1" GridPane.rowIndex="2" prefWidth="300"/>
+            
+            <Label text="Schedule:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+            <TextField fx:id="txtSchedule" promptText="e.g., Mon/Wed 10:00-11:30 AM" GridPane.columnIndex="1" GridPane.rowIndex="3" prefWidth="300"/>
+
+            <Label text="Assigned Teacher:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+            <ComboBox fx:id="cmbTeacher" promptText="Select Teacher" GridPane.columnIndex="1" GridPane.rowIndex="4" prefWidth="300"/>
+        </GridPane>
+        
+        <Label fx:id="lblError" styleClass="error-label" managed="false" visible="false"/>
+        
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <Button text="Cancel" styleClass="button-secondary" onAction="#handleCancel"/>
+            <Button text="Save" styleClass="button-success" onAction="#handleSave"/>
+        </HBox>
+    </VBox>
+</VBox>

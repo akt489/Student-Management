@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.sms.controller.TeacherController" spacing="20">
+    
+    <!-- Search and Actions Bar -->
+    <HBox spacing="15" alignment="CENTER_LEFT">
+        <TextField fx:id="txtSearch" promptText="Search teachers by name or email..." prefWidth="400"/>
+        <Button text="Search" onAction="#handleSearch" styleClass="button-primary"/>
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Button text="+ Add Teacher" onAction="#handleAdd" styleClass="button-success"/>
+        <Button text="Refresh" styleClass="button-secondary" onAction="#loadTeachers"/>
+    </HBox>
+    
+    <!-- Teachers Table -->
+    <TableView fx:id="tableTeachers" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn text="ID" prefWidth="60">
+                <cellValueFactory>
+                    <PropertyValueFactory property="teacherId"/>
+                </cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Name" prefWidth="200">
+                <cellValueFactory>
+                    <PropertyValueFactory property="name"/>
+                </cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Email" prefWidth="220">
+                <cellValueFactory>
+                    <PropertyValueFactory property="email"/>
+                </cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Phone" prefWidth="130">
+                <cellValueFactory>
+                    <PropertyValueFactory property="phone"/>
+                </cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Department" prefWidth="120">
+                <cellValueFactory>
+                    <PropertyValueFactory property="department"/>
+                </cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Specialization" prefWidth="120">
+                <cellValueFactory>
+                    <PropertyValueFactory property="specialization"/>
+                </cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Max Load" prefWidth="80">
+                <cellValueFactory>
+                    <PropertyValueFactory property="maxLoad"/>
+                </cellValueFactory>
+            </TableColumn>
+            <TableColumn fx:id="colActions" text="Actions" prefWidth="150"/>
+        </columns>
+    </TableView>
+    
+    <!-- Teacher Form Dialog (Hidden by default) -->
+    <VBox fx:id="formContainer" styleClass="card" spacing="15" managed="false" visible="false">
+        <padding>
+            <Insets top="20" right="20" bottom="20" left="20"/>
+        </padding>
+        
+        <Label fx:id="lblFormTitle" text="Add New Teacher" styleClass="label-subheader"/>
+        
+        <GridPane hgap="15" vgap="12">
+            <Label text="Name:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <TextField fx:id="txtName" promptText="Enter full name" GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="300"/>
+            
+            <Label text="Email:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <TextField fx:id="txtEmail" promptText="Enter email address" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="300"/>
+            
+            <Label text="Phone:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <TextField fx:id="txtPhone" promptText="Enter phone number" GridPane.columnIndex="1" GridPane.rowIndex="2" prefWidth="300"/>
+            
+            <Label text="Department:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+            <TextField fx:id="txtDepartment" promptText="e.g., Computer Science" GridPane.columnIndex="1" GridPane.rowIndex="3" prefWidth="300"/>
+
+            <Label text="Specialization:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+            <TextField fx:id="txtSpecialization" promptText="e.g., AI, Java, Networking" GridPane.columnIndex="1" GridPane.rowIndex="4" prefWidth="300"/>
+
+            <Label text="Max Load:" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+            <TextField fx:id="txtMaxLoad" promptText="Default: 3" GridPane.columnIndex="1" GridPane.rowIndex="5" prefWidth="300"/>
+        </GridPane>
+        
+        <Label fx:id="lblError" styleClass="error-label" managed="false" visible="false"/>
+        
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <Button text="Cancel" styleClass="button-secondary" onAction="#handleCancel"/>
+            <Button text="Save" styleClass="button-success" onAction="#handleSave"/>
+        </HBox>
+    </VBox>
+</VBox>

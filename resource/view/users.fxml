@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.sms.controller.UserController" spacing="20">
+    
+    <!-- Header/Actions Bar -->
+    <HBox spacing="15" alignment="CENTER_LEFT">
+        <TextField fx:id="txtSearch" promptText="Search by username..." prefWidth="300" styleClass="text-field"/>
+        <Button text="Search" onAction="#handleSearch" styleClass="button-primary"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="+ Create Account" onAction="#handleCreateUser" styleClass="button-success"/>
+        <Button text="Refresh" onAction="#loadUsers" styleClass="button-secondary"/>
+    </HBox>
+    
+    <!-- Users Table -->
+    <TableView fx:id="tableUsers" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn text="User ID" prefWidth="100">
+                <cellValueFactory>
+                    <PropertyValueFactory property="userId"/>
+                </cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Username" prefWidth="250">
+                <cellValueFactory>
+                    <PropertyValueFactory property="username"/>
+                </cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Role" prefWidth="200">
+                <cellValueFactory>
+                    <PropertyValueFactory property="role"/>
+                </cellValueFactory>
+            </TableColumn>
+            <TableColumn fx:id="colActions" text="Actions" prefWidth="250"/>
+        </columns>
+    </TableView>
+    
+    <!-- User Form (Hidden by default) -->
+    <VBox fx:id="formContainer" styleClass="glass-panel" spacing="20" managed="false" visible="false">
+        <padding>
+            <Insets top="25" right="25" bottom="25" left="25"/>
+        </padding>
+        
+        <Label fx:id="lblFormTitle" text="Create New Account" styleClass="title-medium" style="-fx-font-size: 20px;"/>
+        
+        <GridPane hgap="20" vgap="15">
+            <VBox spacing="8" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                <Label text="Username" styleClass="label"/>
+                <TextField fx:id="txtUsername" promptText="Enter username" prefWidth="300"/>
+            </VBox>
+            
+            <VBox spacing="8" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                <Label text="Role" styleClass="label"/>
+                <ComboBox fx:id="comboRole" promptText="Select Role" prefWidth="300"/>
+            </VBox>
+            
+            <VBox fx:id="passwordFieldBox" spacing="8" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                <Label text="Password" styleClass="label"/>
+                <PasswordField fx:id="txtPassword" promptText="Enter password" prefWidth="300"/>
+            </VBox>
+        </GridPane>
+        
+        <Label fx:id="lblError" styleClass="error-text" managed="false" visible="false"/>
+        
+        <HBox spacing="15" alignment="CENTER_RIGHT">
+            <Button text="Cancel" onAction="#handleCancel" styleClass="button-secondary"/>
+            <Button text="Save Account" onAction="#handleSave" styleClass="button-success"/>
+        </HBox>
+    </VBox>
+</VBox>

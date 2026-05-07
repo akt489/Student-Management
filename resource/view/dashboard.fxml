@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.sms.controller.DashboardController" prefWidth="1400" prefHeight="850">
+    
+    <!-- Left Sidebar Navigation -->
+    <left>
+        <VBox styleClass="card" spacing="10" prefWidth="250" style="-fx-border-width: 0 1 0 0; -fx-border-radius: 0; -fx-background-radius: 0;">
+            <padding>
+                <Insets top="20" right="15" bottom="20" left="15"/>
+            </padding>
+            
+            <!-- Logo/Title -->
+            <VBox alignment="CENTER" spacing="5">
+                <padding>
+                    <Insets bottom="20"/>
+                </padding>
+                <Label text="SMS" styleClass="label-header" style="-fx-font-size: 32px;"/>
+                <Label text="Student Management" styleClass="label-subheader" style="-fx-font-size: 12px;"/>
+            </VBox>
+            
+            <Separator/>
+            
+            <!-- Navigation Buttons -->
+            <VBox spacing="8">
+                <padding>
+                    <Insets top="10"/>
+                </padding>
+                <Button text="Dashboard" styleClass="nav-button, nav-button-active" maxWidth="Infinity" onAction="#showDashboard"/>
+                <Button text="Students" styleClass="nav-button" maxWidth="Infinity" onAction="#showStudents"/>
+                <Button text="Courses" styleClass="nav-button" maxWidth="Infinity" onAction="#showCourses"/>
+                <Button text="Enrollments" styleClass="nav-button" maxWidth="Infinity" onAction="#showEnrollment"/>
+                <Button text="Attendance" styleClass="nav-button" maxWidth="Infinity" onAction="#showAttendance"/>
+                <Button text="Grades" styleClass="nav-button" maxWidth="Infinity" onAction="#showGrades"/>
+                <Button text="Reports" styleClass="nav-button" maxWidth="Infinity" onAction="#showReports"/>
+            </VBox>
+            
+            <Separator/>
+            
+            <!-- Footer -->
+            <VBox alignment="CENTER" VBox.vgrow="ALWAYS" spacing="5">
+                <padding>
+                    <Insets top="20"/>
+                </padding>
+                <Label text="Version 1.0" style="-fx-text-fill: -fx-text-muted; -fx-font-size: 11px;"/>
+                <Label text="© 2024 SMS" style="-fx-text-fill: -fx-text-muted; -fx-font-size: 11px;"/>
+            </VBox>
+        </VBox>
+    </left>
+    
+    <!-- Main Content Area -->
+    <center>
+        <VBox spacing="20">
+            <padding>
+                <Insets top="30" right="30" bottom="30" left="30"/>
+            </padding>
+            
+            <!-- Header -->
+            <HBox alignment="CENTER_LEFT" spacing="20">
+                <Label fx:id="lblPageTitle" text="Dashboard" styleClass="label-header"/>
+            </HBox>
+            
+            <!-- Content Container -->
+            <ScrollPane fitToWidth="true" fitToHeight="true" styleClass="scroll-pane">
+                <VBox fx:id="contentArea" spacing="20">
+                    <!-- Dashboard Stats Cards -->
+                    <GridPane hgap="20" vgap="20">
+                        <!-- Total Students Card -->
+                        <VBox styleClass="stat-card" GridPane.columnIndex="0" GridPane.rowIndex="0" 
+                              prefWidth="250" prefHeight="120" spacing="10">
+                            <padding>
+                                <Insets top="20" right="20" bottom="20" left="20"/>
+                            </padding>
+                            <Label text="Total Students" style="-fx-text-fill: -fx-text-secondary; -fx-font-size: 14px; -fx-font-weight: 600;"/>
+                            <Label fx:id="lblTotalStudents" text="0" styleClass="label-header" style="-fx-text-fill: -fx-primary; -fx-font-size: 36px;"/>
+                            <Label text="Enrolled in system" style="-fx-text-fill: -fx-text-muted; -fx-font-size: 12px;"/>
+                        </VBox>
+                        
+                        <!-- Total Courses Card -->
+                        <VBox styleClass="stat-card" GridPane.columnIndex="1" GridPane.rowIndex="0" 
+                              prefWidth="250" prefHeight="120" spacing="10">
+                            <padding>
+                                <Insets top="20" right="20" bottom="20" left="20"/>
+                            </padding>
+                            <Label text="Total Courses" style="-fx-text-fill: -fx-text-secondary; -fx-font-size: 14px; -fx-font-weight: 600;"/>
+                            <Label fx:id="lblTotalCourses" text="0" styleClass="label-header" style="-fx-text-fill: -fx-success; -fx-font-size: 36px;"/>
+                            <Label text="Available courses" style="-fx-text-fill: -fx-text-muted; -fx-font-size: 12px;"/>
+                        </VBox>
+                        
+                        <!-- Active Enrollments Card -->
+                        <VBox styleClass="stat-card" GridPane.columnIndex="2" GridPane.rowIndex="0" 
+                              prefWidth="250" prefHeight="120" spacing="10">
+                            <padding>
+                                <Insets top="20" right="20" bottom="20" left="20"/>
+                            </padding>
+                            <Label text="Enrollments" style="-fx-text-fill: -fx-text-secondary; -fx-font-size: 14px; -fx-font-weight: 600;"/>
+                            <Label fx:id="lblTotalEnrollments" text="0" styleClass="label-header" style="-fx-text-fill: -fx-secondary; -fx-font-size: 36px;"/>
+                            <Label text="Active enrollments" style="-fx-text-fill: -fx-text-muted; -fx-font-size: 12px;"/>
+                        </VBox>
+                        
+                        <!-- Average Attendance Card -->
+                        <VBox styleClass="stat-card" GridPane.columnIndex="3" GridPane.rowIndex="0" 
+                              prefWidth="250" prefHeight="120" spacing="10">
+                            <padding>
+                                <Insets top="20" right="20" bottom="20" left="20"/>
+                            </padding>
+                            <Label text="Avg Attendance" style="-fx-text-fill: -fx-text-secondary; -fx-font-size: 14px; -fx-font-weight: 600;"/>
+                            <Label fx:id="lblAvgAttendance" text="0%" styleClass="label-header" style="-fx-text-fill: -fx-warning; -fx-font-size: 36px;"/>
+                            <Label text="Overall rate" style="-fx-text-fill: -fx-text-muted; -fx-font-size: 12px;"/>
+                        </VBox>
+                    </GridPane>
+                    
+                    <!-- Quick Actions -->
+                    <VBox styleClass="card" spacing="15">
+                        <padding>
+                            <Insets top="20" right="20" bottom="20" left="20"/>
+                        </padding>
+                        <Label text="Quick Actions" styleClass="label-subheader"/>
+                        <HBox spacing="15">
+                            <Button text="+ Add Student" styleClass="button-success" onAction="#showStudents"/>
+                            <Button text="+ Add Course" styleClass="button-success" onAction="#showCourses"/>
+                            <Button text="+ Enroll Student" styleClass="button-success" onAction="#showEnrollment"/>
+                            <Button text="Mark Attendance" styleClass="button-secondary" onAction="#showAttendance"/>
+                            <Button text="Enter Grades" styleClass="button-secondary" onAction="#showGrades"/>
+                        </HBox>
+                    </VBox>
+                    
+                    <!-- Recent Activity Placeholder -->
+                    <VBox styleClass="card" spacing="15">
+                        <padding>
+                            <Insets top="20" right="20" bottom="20" left="20"/>
+                        </padding>
+                        <Label text="Welcome to Student Management System" styleClass="label-subheader"/>
+                        <Label text="Use the navigation menu on the left to manage students, courses, enrollments, attendance, and grades." 
+                               style="-fx-text-fill: -fx-text-secondary; -fx-wrap-text: true;"/>
+                        <Label text="Features:" styleClass="label-section"/>
+                        <VBox spacing="8">
+                            <Label text="• Manage student profiles and information" style="-fx-text-fill: -fx-text-secondary;"/>
+                            <Label text="• Create and manage courses" style="-fx-text-fill: -fx-text-secondary;"/>
+                            <Label text="• Enroll students in courses" style="-fx-text-fill: -fx-text-secondary;"/>
+                            <Label text="• Track attendance and generate reports" style="-fx-text-fill: -fx-text-secondary;"/>
+                            <Label text="• Enter grades and calculate GPA" style="-fx-text-fill: -fx-text-secondary;"/>
+                            <Label text="• Generate comprehensive reports" style="-fx-text-fill: -fx-text-secondary;"/>
+                        </VBox>
+                    </VBox>
+                </VBox>
+            </ScrollPane>
+        </VBox>
+    </center>
+</BorderPane>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.geometry.Insets?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.sms.controller.LoginController"
+            prefHeight="700.0" prefWidth="1200.0"
+            styleClass="root">
+    
+    <!-- Background Elements (Shapes removed for cleaner look) -->
+    <!-- <Circle radius="300" fill="#6366f1" opacity="0.15" translateX="-400" translateY="-200"/> -->
+    <!-- <Circle radius="200" fill="#ec4899" opacity="0.15" translateX="400" translateY="300"/> -->
+
+    <VBox alignment="CENTER" spacing="0">
+        <!-- Glass Card -->
+        <VBox alignment="CENTER" spacing="30" maxWidth="450" styleClass="glass-card">
+            <padding>
+                <Insets top="50" right="40" bottom="50" left="40"/>
+            </padding>
+            
+            <!-- Header -->
+            <VBox alignment="CENTER" spacing="10">
+                <StackPane>
+                    <Circle radius="35" fill="transparent" stroke="#3b82f6" strokeWidth="2"/>
+                    <Circle radius="28" fill="#3b82f6" opacity="0.2"/>
+                    <Text text="SMS" style="-fx-fill: white; -fx-font-weight: 800; -fx-font-size: 20px;"/>
+                </StackPane>
+                <Label text="Welcome Back" styleClass="title-medium"/>
+                <Label text="Please sign in to your dashboard" styleClass="subtitle"/>
+            </VBox>
+            
+            <!-- Login Form -->
+            <VBox spacing="20" alignment="CENTER_LEFT" style="-fx-padding: 10 0 0 0;" maxWidth="Infinity">
+                <VBox spacing="8">
+                    <Label text="Username" styleClass="label"/>
+                    <TextField fx:id="loginUsernameField" promptText="Enter your username" styleClass="text-field"/>
+                </VBox>
+                
+                <VBox spacing="8">
+                    <Label text="Password" styleClass="label"/>
+                    <PasswordField fx:id="loginPasswordField" promptText="Enter your password" styleClass="password-field"/>
+                </VBox>
+                
+                <Button text="Sign In" onAction="#handleLogin" maxWidth="Infinity" styleClass="item-button, button-primary"/>
+                
+                <Label fx:id="loginErrorLabel" styleClass="error-text" wrapText="true"/>
+            </VBox>
+            
+            <!-- Footer Action -->
+            <Button text="← Back to Home" onAction="#handleBack" styleClass="button-text"/>
+        </VBox>
+        
+        <Region prefHeight="20"/>
+        
+        <Label text="Student Management System v2.0" style="-fx-text-fill: -fx-text-disabled; -fx-font-size: 12px;"/>
+    </VBox>
+
+</StackPane>

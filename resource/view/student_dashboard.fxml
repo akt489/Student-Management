@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.shape.Circle?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.sms.controller.StudentDashboardController"
+            prefHeight="700.0" prefWidth="1200.0"
+            stylesheets="@../style.css"
+            styleClass="root">
+
+    <!-- Sidebar with Glass Effect -->
+    <left>
+        <VBox spacing="15" styleClass="glass-card" style="-fx-background-radius: 0 20 20 0; -fx-padding: 30 20; -fx-pref-width: 280; -fx-border-width: 0 1 0 0;">
+            
+            <!-- App Logo/Title Small -->
+            <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 0 0 30 0;">
+                <StackPane>
+                    <Circle radius="18" fill="transparent" stroke="#6366f1" strokeWidth="2"/>
+                    <Text text="SMS" style="-fx-fill: white; -fx-font-weight: 900; -fx-font-size: 12px;"/>
+                </StackPane>
+                <Label text="Student Portal" styleClass="title-medium" style="-fx-font-size: 18px;"/>
+            </HBox>
+
+            <!-- User Profile Summary -->
+            <VBox alignment="CENTER" spacing="15" style="-fx-padding: 20; -fx-background-color: rgba(255,255,255,0.05); -fx-background-radius: 15;">
+                <StackPane>
+                    <Circle fx:id="profileImageCircle" radius="45" fill="#1e1b4b" stroke="#6366f1" strokeWidth="2"/>
+                    <Text text="👨‍🎓" style="-fx-font-size: 40px;"/>
+                </StackPane>
+                <VBox alignment="CENTER" spacing="5">
+                    <Label fx:id="lblStudentName" text="Loading..." style="-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 16px;"/>
+                    <Label fx:id="lblStudentId" text="ID: ..." style="-fx-text-fill: -fx-text-muted; -fx-font-size: 13px;"/>
+                </VBox>
+            </VBox>
+
+            <Label text="MAIN MENU" style="-fx-text-fill: -fx-text-disabled; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 20 0 5 10;"/>
+
+            <Button fx:id="btnProfile" text="   My Profile" onAction="#showProfile" maxWidth="Infinity" styleClass="nav-button" alignment="BASELINE_LEFT"/>
+            <Button fx:id="btnCourses" text="   My Courses" onAction="#showCourses" maxWidth="Infinity" styleClass="nav-button" alignment="BASELINE_LEFT"/>
+            <Button fx:id="btnGrades" text="   My Grades" onAction="#showGrades" maxWidth="Infinity" styleClass="nav-button" alignment="BASELINE_LEFT"/>
+            <Button fx:id="btnAttendance" text="   Attendance" onAction="#showAttendance" maxWidth="Infinity" styleClass="nav-button" alignment="BASELINE_LEFT"/>
+            
+            <Region VBox.vgrow="ALWAYS"/>
+            
+            <Button text="   Log Out" onAction="#handleLogout" maxWidth="Infinity" styleClass="nav-button" alignment="BASELINE_LEFT" style="-fx-text-fill: -fx-error;"/>
+        </VBox>
+    </left>
+
+    <!-- Main Content Area -->
+    <center>
+        <VBox spacing="30" style="-fx-padding: 40;">
+            <!-- Header -->
+            <HBox alignment="CENTER_LEFT" spacing="20">
+                <VBox>
+                    <Label fx:id="lblPageTitle" text="Dashboard" styleClass="title-medium" style="-fx-font-size: 28px;"/>
+                    <Label text="Welcome back to your learning journey" styleClass="subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                
+                <Button fx:id="btnNotifications" text="🔔 Notifications" styleClass="button-outline" style="-fx-padding: 8 15;"/>
+            </HBox>
+
+            <!-- Dynamic Content Container -->
+            <StackPane fx:id="contentArea" VBox.vgrow="ALWAYS" styleClass="glass-card" style="-fx-padding: 30;">
+                <!-- Content injected by Controller -->
+            </StackPane>
+        </VBox>
+    </center>
+</BorderPane>

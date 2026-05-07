@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.sms.controller.ReportController" spacing="20">
+    
+    <VBox styleClass="card" spacing="15">
+        <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+        
+        <Label text="Generate Reports" styleClass="label-subheader"/>
+        
+        <GridPane hgap="15" vgap="15">
+            <Button text="📊 Student Directory" prefWidth="200" GridPane.columnIndex="0" GridPane.rowIndex="0" onAction="#generateStudentDirectory" styleClass="button-secondary"/>
+            <Button text="📚 Course Enrollment" prefWidth="200" GridPane.columnIndex="1" GridPane.rowIndex="0" onAction="#generateCourseEnrollment" styleClass="button-secondary"/>
+            <Button text="✓ Attendance Report" prefWidth="200" GridPane.columnIndex="0" GridPane.rowIndex="1" onAction="#generateAttendanceReport" styleClass="button-secondary"/>
+            <Button text="🎓 Grade Transcript" prefWidth="200" GridPane.columnIndex="1" GridPane.rowIndex="1" onAction="#generateGradeTranscript" styleClass="button-secondary"/>
+        </GridPane>
+    </VBox>
+    
+    <TextArea fx:id="txtReportOutput" VBox.vgrow="ALWAYS" editable="false" wrapText="true" styleClass="text-area"/>
+</VBox>

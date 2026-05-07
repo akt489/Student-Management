@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.sms.controller.EnrollmentController" spacing="20">
+    
+    <HBox spacing="15" alignment="CENTER_LEFT">
+        <Button text="+ Enroll Student" styleClass="button-success" onAction="#handleEnroll"/>
+        <Button text="Refresh" styleClass="button-secondary" onAction="#loadEnrollments"/>
+    </HBox>
+    
+    <TableView fx:id="tableEnrollments" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn text="ID" prefWidth="60">
+                <cellValueFactory><PropertyValueFactory property="enrollmentId"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Student" prefWidth="200">
+                <cellValueFactory><PropertyValueFactory property="studentName"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Course Code" prefWidth="120">
+                <cellValueFactory><PropertyValueFactory property="courseCode"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Course Name" prefWidth="250">
+                <cellValueFactory><PropertyValueFactory property="courseName"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Status" prefWidth="120">
+                <cellValueFactory><PropertyValueFactory property="status"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn text="Date" prefWidth="120">
+                <cellValueFactory><PropertyValueFactory property="enrollmentDate"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn fx:id="colActions" text="Actions" prefWidth="120"/>
+        </columns>
+    </TableView>
+    
+    <VBox fx:id="formContainer" styleClass="card" spacing="15" managed="false" visible="false">
+        <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+        
+        <Label text="Enroll Student in Course" styleClass="label-subheader"/>
+        
+        <GridPane hgap="15" vgap="12">
+            <Label text="Select Student:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <ComboBox fx:id="cmbStudent" prefWidth="300" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+            
+            <Label text="Select Course:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <ComboBox fx:id="cmbCourse" prefWidth="300" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        </GridPane>
+        
+        <Label fx:id="lblError" styleClass="error-label" managed="false" visible="false"/>
+        
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <Button text="Cancel" styleClass="button-secondary" onAction="#handleCancel"/>
+            <Button text="Enroll" styleClass="button-success" onAction="#handleSave"/>
+        </HBox>
+    </VBox>
+</VBox>

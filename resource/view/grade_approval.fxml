@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="20" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" 
+      fx:controller="com.sms.controller.RegistrarGradeApprovalController" styleClass="view-container">
+    
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="Pending Grade Approvals" styleClass="title-medium" style="-fx-font-size: 20px;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Refresh" onAction="#loadPendingGrades" styleClass="button-outline"/>
+    </HBox>
+
+    <TableView fx:id="tablePendingGrades" VBox.vgrow="ALWAYS" styleClass="glass-card">
+        <columns>
+            <TableColumn fx:id="colStudent" text="Student" prefWidth="150"/>
+            <TableColumn fx:id="colCourse" text="Course" prefWidth="150"/>
+            <TableColumn fx:id="colGrade" text="Grade" prefWidth="80"/>
+            <TableColumn fx:id="colPoints" text="Points" prefWidth="80"/>
+            <TableColumn fx:id="colActions" text="Actions" prefWidth="200"/>
+        </columns>
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+    </TableView>
+
+</VBox>

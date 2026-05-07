@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.sms.controller.GradeController" spacing="20">
+    
+    <VBox styleClass="card" spacing="15">
+        <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+        
+        <Label text="Enter Grades" styleClass="label-subheader"/>
+        
+        <HBox spacing="15" alignment="CENTER_LEFT">
+            <Label text="Select Student:"/>
+            <ComboBox fx:id="cmbStudent" prefWidth="250"/>
+            <Label text="Select Course:"/>      
+            <ComboBox fx:id="cmbCourse" prefWidth="250"/>
+            <Label text="Grade:"/>
+            <ComboBox fx:id="cmbGrade" prefWidth="100"/>
+            <Button text="Save Grade" styleClass="button-success" onAction="#handleSaveGrade"/>
+        </HBox>
+    </VBox>
+    
+    <TableView fx:id="tableGrades" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn text="ID" prefWidth="60"/>
+            <TableColumn text="Student" prefWidth="200"/>
+            <TableColumn text="Course" prefWidth="200"/>
+            <TableColumn text="Grade" prefWidth="100"/>
+            <TableColumn text="Points" prefWidth="100"/>
+        </columns>
+    </TableView>
+</VBox>

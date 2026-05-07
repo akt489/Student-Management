@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.sms.controller.AttendanceController" spacing="20">
+    
+    <VBox styleClass="card" spacing="15">
+        <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+        
+        <Label text="Mark Attendance" styleClass="label-subheader"/>
+        
+        <HBox spacing="15" alignment="CENTER_LEFT">
+            <Label text="Select Course:"/>
+            <ComboBox fx:id="cmbCourse" prefWidth="300"/>
+            <Label text="Date:"/>
+            <DatePicker fx:id="datePicker" prefWidth="150"/>
+            <Button text="Load Students" styleClass="button-primary" onAction="#loadStudentsForAttendance"/>
+        </HBox>
+    </VBox>
+    
+    <TableView fx:id="tableAttendance" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn text="Student Name" prefWidth="250"/>
+            <TableColumn text="Attendance" prefWidth="200"/>
+        </columns>
+    </TableView>
+    
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Save Attendance" styleClass="button-success" onAction="#handleSave"/>
+    </HBox>
+</VBox>

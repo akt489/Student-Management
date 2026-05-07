@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.shape.Circle?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" 
+      fx:controller="com.sms.controller.AllocateSectionController" 
+      spacing="30" style="-fx-padding: 30; -fx-background-color: transparent;">
+    
+    <!-- Top Header -->
+    <HBox alignment="CENTER_LEFT" spacing="20">
+        <VBox spacing="5" HBox.hgrow="ALWAYS">
+            <Label text="Section Allocation ⚡" styleClass="label-header"/>
+            <Label text="Intelligently distribute students and assign optimized teaching staff." styleClass="label-muted"/>
+        </VBox>
+        <HBox spacing="10">
+            <Button text="Balance Load" onAction="#handleBalanceSections" styleClass="button-outline" 
+                    style="-fx-border-color: -fx-accent; -fx-text-fill: -fx-accent;"/>
+        </HBox>
+    </HBox>
+
+    <HBox spacing="25" VBox.vgrow="ALWAYS">
+        <!-- Configuration Card (Left) -->
+        <VBox styleClass="glass-card" spacing="25" prefWidth="420" style="-fx-padding: 30;">
+            <VBox spacing="10">
+                <Label text="Core Configuration" styleClass="label-subheader"/>
+                <Label text="Select course and target section" styleClass="label-muted" style="-fx-font-size: 11px;"/>
+            </VBox>
+            
+            <VBox spacing="20">
+                <VBox spacing="8">
+                    <Label text="Target Course" styleClass="label-form"/>
+                    <ComboBox fx:id="cmbCourse" maxWidth="Infinity" promptText="Select a course..."/>
+                </VBox>
+
+                <VBox spacing="8">
+                    <Label text="Class Section" styleClass="label-form"/>
+                    <ComboBox fx:id="cmbSection" maxWidth="Infinity" promptText="Select a section..."/>
+                </VBox>
+
+                <Separator style="-fx-opacity: 0.1;"/>
+
+                <VBox spacing="12">
+                    <HBox alignment="CENTER_LEFT">
+                        <Label text="Instructor Management" styleClass="label-form"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="Magic Match ✨" onAction="#handleSuggestTeacher" styleClass="button-text" 
+                                style="-fx-text-fill: -fx-primary-light; -fx-font-size: 11px;"/>
+                    </HBox>
+                    <ComboBox fx:id="cmbTeacher" maxWidth="Infinity" promptText="Choose a teacher..."/>
+                    
+                    <!-- Feedback Area for Suggestions -->
+                    <VBox fx:id="recommendationFeedbackArea" spacing="5" style="-fx-background-color: rgba(59, 130, 246, 0.05); -fx-padding: 10; -fx-background-radius: 8; -fx-opacity: 0;" visible="false">
+                        <Label fx:id="lblMatchReason" text="Recommendation Reason" styleClass="label-muted" style="-fx-font-size: 11px; -fx-wrap-text: true;"/>
+                    </VBox>
+                </VBox>
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS"/>
+            
+            <HBox spacing="15" alignment="CENTER_RIGHT">
+                <Button text="Clear" onAction="#handleCancel" styleClass="button-outline" prefWidth="100"/>
+                <Button fx:id="btnAllocate" text="Allocate Now" onAction="#handleAllocate" styleClass="button-success" prefWidth="160"/>
+            </HBox>
+        </VBox>
+
+        <!-- Student Selection Card (Right) -->
+        <VBox styleClass="glass-card" spacing="20" HBox.hgrow="ALWAYS" style="-fx-padding: 30;">
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Student Cohort" styleClass="label-subheader"/>
+                    <HBox spacing="5" alignment="CENTER_LEFT">
+                        <Label text="Current Enrollment" styleClass="label-muted" style="-fx-font-size: 11px;"/>
+                        <Label fx:id="lblSelectionCount" text="(0 selected)" styleClass="label-muted" style="-fx-font-size: 11px; -fx-text-fill: -fx-primary-light;"/>
+                    </HBox>
+                </VBox>
+                <TextField fx:id="txtStudentSearch" promptText="Search name..." style="-fx-pref-width: 150;"/>
+                <Button text="Select Pending 🎯" onAction="#handleSmartSelect" styleClass="button-text" 
+                        style="-fx-text-fill: -fx-primary-light; -fx-font-size: 11px;"/>
+                <Button text="Clear Selection" onAction="#handleClearSelection" styleClass="button-text" 
+                        style="-fx-text-fill: -fx-text-muted; -fx-font-size: 11px;"/>
+            </HBox>
+
+            <ListView fx:id="listStudents" VBox.vgrow="ALWAYS" styleClass="modern-list-view"/>
+            
+            <HBox alignment="CENTER_LEFT" style="-fx-padding: 10 0 0 0;">
+                <Label text="Tip: Hold Ctrl/Cmd to select multiple students" styleClass="label-muted" style="-fx-font-size: 10px; -fx-font-style: italic;"/>
+            </HBox>
+        </VBox>
+    </HBox>
+</VBox>

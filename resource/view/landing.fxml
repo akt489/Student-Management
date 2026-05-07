@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Text?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.sms.controller.LandingController"
+            prefHeight="850.0" prefWidth="1400.0"
+            stylesheets="@../style.css"
+            styleClass="root">
+            
+    <!-- Background Decor -->
+    <Circle radius="400" fill="#6366f1" opacity="0.1" translateX="-500" translateY="-300"/>
+    <Circle radius="300" fill="#ec4899" opacity="0.1" translateX="500" translateY="400"/>
+
+    <VBox alignment="CENTER" spacing="60">
+        
+        <!-- Header Section -->
+        <VBox alignment="CENTER" spacing="20">
+            <HBox alignment="CENTER" spacing="15">
+                <StackPane>
+                    <Circle radius="30" fill="transparent" stroke="#6366f1" strokeWidth="3"/>
+                    <Text text="SMS" style="-fx-fill: white; -fx-font-weight: 900; -fx-font-size: 20px;"/>
+                </StackPane>
+                <Label text="Student Management System" styleClass="title-large"/>
+            </HBox>
+            <Label text="Empowering Education, One Student at a Time" styleClass="subtitle" style="-fx-font-size: 20px; -fx-opacity: 0.8;"/>
+        </VBox>
+        
+        <!-- Role Selection Cards -->
+        <HBox alignment="CENTER" spacing="40">
+            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+            
+            <!-- Student Card -->
+            <VBox fx:id="studentCard" styleClass="role-card" onMouseClicked="#handleStudentClick" alignment="TOP_CENTER" spacing="25">
+                <StackPane>
+                    <Circle radius="45" styleClass="role-icon-bg"/>
+                    <Text text="👨‍🎓" style="-fx-font-size: 40px;"/>
+                </StackPane>
+                <VBox alignment="CENTER" spacing="10">
+                    <Label text="Student Portal" style="-fx-font-size: 22px; -fx-font-weight: 700; -fx-text-fill: white;"/>
+                    <Label text="View grades, course materials, and track attendance." wrapText="true" textAlignment="CENTER" style="-fx-text-fill: -fx-text-muted;"/>
+                </VBox>
+                <Region VBox.vgrow="ALWAYS"/>
+                <Button text="Login as Student →" styleClass="button-text" disable="true" style="-fx-opacity: 0.7;"/>
+            </VBox>
+            
+            <!-- Teacher Card -->
+             <VBox fx:id="teacherCard" styleClass="role-card" onMouseClicked="#handleTeacherClick" alignment="TOP_CENTER" spacing="25">
+                <StackPane>
+                    <Circle radius="45" styleClass="role-icon-bg"/>
+                    <Text text="👨‍🏫" style="-fx-font-size: 40px;"/>
+                </StackPane>
+                <VBox alignment="CENTER" spacing="10">
+                    <Label text="Teacher Portal" style="-fx-font-size: 22px; -fx-font-weight: 700; -fx-text-fill: white;"/>
+                    <Label text="Manage classes, grade assignments, and monitor progress." wrapText="true" textAlignment="CENTER" style="-fx-text-fill: -fx-text-muted;"/>
+                </VBox>
+                <Region VBox.vgrow="ALWAYS"/>
+                <Button text="Login as Teacher →" styleClass="button-text" disable="true" style="-fx-opacity: 0.7;"/>
+            </VBox>
+            
+            <!-- Registrar Card -->
+             <VBox fx:id="registrarCard" styleClass="role-card" onMouseClicked="#handleRegistrarClick" alignment="TOP_CENTER" spacing="25">
+                <StackPane>
+                    <Circle radius="45" styleClass="role-icon-bg"/>
+                    <Text text="📋" style="-fx-font-size: 40px;"/>
+                </StackPane>
+                <VBox alignment="CENTER" spacing="10">
+                    <Label text="Registrar Portal" style="-fx-font-size: 22px; -fx-font-weight: 700; -fx-text-fill: white;"/>
+                    <Label text="System administration, enrollment, and reporting." wrapText="true" textAlignment="CENTER" style="-fx-text-fill: -fx-text-muted;"/>
+                </VBox>
+                <Region VBox.vgrow="ALWAYS"/>
+                <Button text="Login as Registrar →" styleClass="button-text" disable="true" style="-fx-opacity: 0.7;"/>
+            </VBox>
+            
+        </HBox>
+
+        <!-- Exit Button -->
+        <Button text="Exit Application" onAction="#handleExit" styleClass="item-button, button-outline" style="-fx-min-width: 200px;"/>
+        
+    </VBox>
+</StackPane>

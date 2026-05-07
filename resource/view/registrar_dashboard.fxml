@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.shape.Circle?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.sms.controller.RegistrarDashboardController"
+           prefHeight="700.0" prefWidth="1200.0"
+           stylesheets="@../style.css"
+           styleClass="root">
+
+    <!-- Background Decor -->
+    <Circle radius="400" fill="#10b981" opacity="0.05" translateX="-500" translateY="-300"/>
+    <Circle radius="300" fill="#3b82f6" opacity="0.05" translateX="500" translateY="400"/>
+
+    <BorderPane>
+        <!-- Sidebar with Glass Effect -->
+        <left>
+            <VBox spacing="10" styleClass="glass-card" style="-fx-background-radius: 0 20 20 0; -fx-padding: 25 15; -fx-pref-width: 260; -fx-border-width: 0 1 0 0;">
+                
+                <!-- App Logo/Title Small -->
+                <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 0 0 20 0;">
+                    <StackPane>
+                        <Circle radius="18" fill="transparent" stroke="#10b981" strokeWidth="2"/>
+                        <Text text="SMS" style="-fx-fill: white; -fx-font-weight: 900; -fx-font-size: 12px;"/>
+                    </StackPane>
+                    <Label text="Registrar Portal" styleClass="title-medium" style="-fx-font-size: 18px;"/>
+                </HBox>
+
+                <!-- User Profile Summary -->
+                <VBox alignment="CENTER" spacing="10" style="-fx-padding: 15; -fx-background-color: rgba(255,255,255,0.05); -fx-background-radius: 15;">
+                    <StackPane>
+                        <Circle fx:id="profileImageCircle" radius="35" fill="#d1fae5" stroke="#10b981" strokeWidth="2" opacity="0.1"/>
+                        <Text text="📋" style="-fx-font-size: 30px;"/>
+                    </StackPane>
+                    <VBox alignment="CENTER" spacing="2">
+                        <Label fx:id="lblUsername" text="Registrar" style="-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px;"/>
+                        <Label text="System Administrator" style="-fx-text-fill: -fx-text-muted; -fx-font-size: 11px;"/>
+                    </VBox>
+                </VBox>
+
+                <ScrollPane fitToWidth="true" style="-fx-background: transparent; -fx-background-color: transparent;" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" VBox.vgrow="ALWAYS">
+                    <VBox fx:id="sidebarNav" spacing="5" style="-fx-background-color: transparent;">
+                        <Label text="ADMINISTRATION" style="-fx-text-fill: -fx-text-disabled; -fx-font-size: 10px; -fx-font-weight: bold; -fx-padding: 10 0 5 10;"/>
+
+                        <Button fx:id="btnDashboard" text="   Dashboard" onAction="#showDashboard" maxWidth="Infinity" styleClass="nav-button" alignment="BASELINE_LEFT"/>
+                        <Button text="   Students" onAction="#showStudents" maxWidth="Infinity" styleClass="nav-button" alignment="BASELINE_LEFT"/>
+                        <Button text="   Teachers" onAction="#showTeachers" maxWidth="Infinity" styleClass="nav-button" alignment="BASELINE_LEFT"/>
+                        <Button text="   Courses" onAction="#showCourses" maxWidth="Infinity" styleClass="nav-button" alignment="BASELINE_LEFT"/>
+                        <Button text="   Sections" onAction="#handleSections" maxWidth="Infinity" styleClass="nav-button" alignment="BASELINE_LEFT"/>
+                        <Button text="   Enrollments" onAction="#showEnrollments" maxWidth="Infinity" styleClass="nav-button" alignment="BASELINE_LEFT"/>
+                        <Button text="   Allocation" onAction="#handleAllocation" maxWidth="Infinity" styleClass="nav-button" alignment="BASELINE_LEFT"/>
+                        <Button text="   Grade Review" onAction="#handleGradeApproval" maxWidth="Infinity" styleClass="nav-button" alignment="BASELINE_LEFT"/>
+                        <Button text="   Users" onAction="#showUsers" maxWidth="Infinity" styleClass="nav-button" alignment="BASELINE_LEFT"/>
+                        <Button text="   Reports" onAction="#showReports" maxWidth="Infinity" styleClass="nav-button" alignment="BASELINE_LEFT"/>
+                        
+                        <Region prefHeight="10"/>
+                        <Label text="SYSTEM" style="-fx-text-fill: -fx-text-disabled; -fx-font-size: 10px; -fx-font-weight: bold; -fx-padding: 10 0 5 10;"/>
+                        <Button fx:id="btnSettings" text="   Settings" onAction="#showSettings" maxWidth="Infinity" styleClass="nav-button" alignment="BASELINE_LEFT"/>
+                    </VBox>
+                </ScrollPane>
+                
+                <Button text="   Log Out" onAction="#handleLogout" maxWidth="Infinity" styleClass="nav-button" alignment="BASELINE_LEFT" style="-fx-text-fill: -fx-error;"/>
+            </VBox>
+        </left>
+
+        <!-- Main Content Area -->
+        <center>
+            <VBox spacing="20" style="-fx-padding: 30;">
+                <!-- Header -->
+                <HBox alignment="CENTER_LEFT" spacing="20">
+                    <VBox>
+                        <Label fx:id="lblPageTitle" text="Dashboard" styleClass="title-medium" style="-fx-font-size: 28px;"/>
+                        <Label text="System Overview and Management" styleClass="subtitle"/>
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    
+                    <Button fx:id="btnNotifications" text="🔔 System Alerts" styleClass="button-outline" style="-fx-padding: 8 15;"/>
+                </HBox>
+
+                <!-- Dynamic Content Container -->
+                <StackPane fx:id="contentArea" VBox.vgrow="ALWAYS" styleClass="glass-card" style="-fx-padding: 20;">
+                    <!-- Content injected by Controller -->
+                </StackPane>
+            </VBox>
+        </center>
+    </BorderPane>
+</StackPane>
+
